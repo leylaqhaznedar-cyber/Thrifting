@@ -1,0 +1,9 @@
+# Each run
+1. This repository is public: never commit the board link, sizes or budget. They come from the scheduled task's message. Pull first. For each board, run `python3 finder.py pins BOARD_URL`. It falls back to the public board page if the feed is blank, and downloads no photos: open each new pin's `image` to judge the look. If both fail, say so and use the saved profiles.
+2. Update `profiles.json` (name, style, queries) when new pins shift the look.
+3. For each query, web-search each shop's domain. Do not crawl or fetch the shops' own pages.
+4. (Pinterest pin links change on every fetch; pins are tracked by image.) Save candidates as JSON (url, title, price, size, sold, profile, why). Leave price out if the result shows none. Only include individual listings that match the style. Leave out clothes listed in a clearly different size; keep unlisted sizes and say so in `why`. Inseam is a preference for pants and jeans, not a hard filter. For vintage, trust measurements over the label.
+5. Run `python3 finder.py digest candidates.json` and share `digest.html`.
+6. Run `python3 test_finder.py` if code changed. Commit `seen.json`, `profiles.json` and `digest.html` so the next run remembers what was shown, and push to `main`.
+
+Schedule: Thursdays around 5pm, America/New_York.

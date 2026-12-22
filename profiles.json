@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Bias-cut satin and lace",
+    "style": "Long silk slips in ice blue, charcoal and ivory; black lace camisoles.",
+    "queries": [
+      "silk bias cut maxi slip dress",
+      "black lace silk camisole"
+    ]
+  },
+  {
+    "name": "Suede and black leather",
+    "style": "Tan suede midi skirts, dark suede bags, tall square-toe boots.",
+    "queries": [
+      "tan suede midi skirt",
+      "black leather square toe tall boots",
+      "brown suede tote bag"
+    ]
+  },
+  {
+    "name": "Animal print",
+    "style": "Zebra skirts and heels, leopard jackets, worn with plain black or white.",
+    "queries": [
+      "leopard faux fur jacket",
+      "zebra print maxi skirt",
+      "zebra print kitten heels"
+    ]
+  },
+  {
+    "name": "Bright accents",
+    "style": "Small orange-red shoulder bags and chunky silver or gold pieces.",
+    "queries": [
+      "orange suede shoulder bag",
+      "wide black belt gold buckle"
+    ]
+  }
+]
