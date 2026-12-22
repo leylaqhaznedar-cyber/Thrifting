@@ -15,10 +15,10 @@ from urllib.parse import quote, quote_plus, urlparse
 
 HERE = Path(__file__).resolve().parent
 SHOPS = {
-    "Depop": ("depop.com", lambda q: f"https://www.depop.com/search/?q={quote_plus(q)}&sort=newlyListed"),
-    "Poshmark": ("poshmark.com", lambda q: f"https://poshmark.com/search?query={quote_plus(q)}&sort_by=added_desc"),
-    "ThredUp": ("thredup.com", lambda q: f"https://www.thredup.com/search/{quote(re.sub(r'[^a-z0-9]+', '-', q.lower()).strip('-'))}"),
-    "The RealReal": ("therealreal.com", lambda q: f"https://www.therealreal.com/products?keywords={quote_plus(q)}"),
+    "Depop": ("depop.com", lambda q, m: f"https://www.depop.com/search/?q={quote_plus(q)}&sort=newlyListed" + (f"&priceMax={m:g}" if m else "")),
+    "Poshmark": ("poshmark.com", lambda q, m: f"https://poshmark.com/search?query={quote_plus(q)}&department=Women&sort_by=added_desc&availability=available"),
+    "ThredUp": ("thredup.com", lambda q, m: f"https://www.thredup.com/search/{quote(re.sub(r'[^a-z0-9]+', '-', q.lower()).strip('-'))}?sort=newest_first"),
+    "The RealReal": ("therealreal.com", lambda q, m: f"https://www.therealreal.com/products?keywords={quote_plus(q)}"),
 }
 
 def load(name, default):
@@ -95,15 +95,15 @@ def pick(candidates, seen, max_price=None):
     out, taken = [], set(seen)
     for c in candidates:
         k, price = key(c["url"]), c.get("price")
-        if not shop_for(c["url"]) or c.get("sold") or k in taken:
+        if not shop_for(c["url"]) or c.get("sold") or not c.get("available") or k in taken:
             continue
-        if price is not None and max_price is not None and price > max_price:
+        if max_price is not None and (price is None or price > max_price):
             continue
         taken.add(k)
         out.append(c)
     return out
 
-def render(profiles, finds):
+def render(profiles, finds, max_price=None):
     e = html.escape
     body = []
     for p in profiles:
@@ -114,11 +114,11 @@ def render(profiles, finds):
             cards.append(f'<li><a href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["title"])}</a>'
                          f'<span>{e(meta)}</span><p>{e(c.get("why", ""))}</p></li>')
         rows = "".join("<tr><th>" + e(q) + "</th>" + "".join(
-            f'<td><a href="{e(f(q))}" target="_blank" rel="noopener">{n}</a></td>' for n, (_, f) in SHOPS.items())
+            f'<td><a href="{e(f(q, max_price))}" target="_blank" rel="noopener">{n}</a></td>' for n, (_, f) in SHOPS.items())
             + "</tr>" for q in p["queries"])
         body.append(f'<section><h2>{e(p["name"])}</h2><p>{e(p.get("style", ""))}</p>'
-                    + (f"<ul>{''.join(cards)}</ul>" if cards else "<p>No new finds this time.</p>")
-                    + f'<h3>Search the shops yourself</h3><div class="t"><table>{rows}</table></div></section>')
+                    + (f"<ul>{''.join(cards)}</ul>" if cards else "")
+                    + f'<h3>See what is for sale now</h3><div class="t"><table>{rows}</table></div></section>')
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moodboard finds</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>
 :root{{color-scheme:light dark}}body{{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1.5rem}}
@@ -126,7 +126,7 @@ ul{{list-style:none;padding:0;display:grid;gap:1rem;grid-template-columns:repeat
 li{{border:1px solid #8886;border-radius:8px;padding:1rem}}li a{{font-weight:600}}li span{{display:block;opacity:.75}}
 section{{margin:2.5rem 0}}.t{{overflow-x:auto}}th{{text-align:left;font-weight:500}}td,th{{padding:.5rem 1rem .5rem 0}}
 @media(max-width:600px){{tr{{display:flex;flex-wrap:wrap;column-gap:1rem;padding:.4rem 0}}th{{flex-basis:100%}}td,th{{padding:.15rem 0}}}}
-</style></head><body><h1>Moodboard finds</h1><p>{date.today():%B %-d, %Y}. Listings come from web search and may have sold since.</p>
+</style></head><body><h1>Moodboard finds</h1><p>{date.today():%B %-d, %Y}. Links open each shop with its current listings.</p>
 {''.join(body)}</body></html>"""
 
 def main():
@@ -152,7 +152,7 @@ def main():
         if not profiles:
             raise SystemExit("profiles.json is missing: build it from the boards first")
         finds = pick(json.loads(Path(args.candidates).read_text()), seen["listings"], args.max_price)
-        (HERE / "digest.html").write_text(render(profiles, finds))
+        (HERE / "digest.html").write_text(render(profiles, finds, args.max_price))
         seen["listings"] += [key(c["url"]) for c in finds]
         print(f"{len(finds)} new finds -> {HERE / 'digest.html'}")
     save("seen.json", seen)
