@@ -1,36 +1,37 @@
 [
   {
-    "name": "Bias-cut satin and lace",
-    "style": "Long silk slips in ice blue, charcoal and ivory; black lace camisoles.",
+    "name": "Ornate vintage",
+    "style": "Brocade, print and texture with a strange or special detail.",
     "queries": [
-      "silk bias cut maxi slip dress",
-      "black lace silk camisole"
+      "vintage etro silk brocade",
+      "vintage jean paul gaultier mesh",
+      "fendi vintage velvet jacket"
     ]
   },
   {
-    "name": "Suede and black leather",
-    "style": "Tan suede midi skirts, dark suede bags, tall square-toe boots.",
+    "name": "Strong dark shapes",
+    "style": "Oversized tailoring, black leather, one big gold buckle.",
     "queries": [
-      "tan suede midi skirt",
-      "black leather square toe tall boots",
-      "brown suede tote bag"
+      "vintage giorgio armani oversized black blazer",
+      "vintage hugo boss leather coat",
+      "vintage armani leather belt gold buckle"
     ]
   },
   {
-    "name": "Animal print",
-    "style": "Zebra skirts and heels, leopard jackets, worn with plain black or white.",
+    "name": "Quiet bias-cut silk",
+    "style": "Fluid silk gowns and skirts in charcoal, ice blue, ivory and black.",
     "queries": [
-      "leopard faux fur jacket",
-      "zebra print maxi skirt",
-      "zebra print kitten heels"
+      "vintage ralph lauren collection silk bias gown",
+      "vintage giorgio armani silk dress"
     ]
   },
   {
-    "name": "Bright accents",
-    "style": "Small orange-red shoulder bags and chunky silver or gold pieces.",
+    "name": "Relaxed but odd",
+    "style": "Fluid tops, striped wide-leg pants, suede and draped skirts.",
     "queries": [
-      "orange suede shoulder bag",
-      "wide black belt gold buckle"
+      "vintage giorgio armani wide leg trousers",
+      "vintage ralph lauren suede skirt",
+      "vintage etro striped trousers"
     ]
   }
 ]

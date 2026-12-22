@@ -7,3 +7,5 @@
 6. Run `python3 test_finder.py` if code changed. Commit `seen.json`, `profiles.json` and `digest.html` so the next run remembers what was shown, and push to `main`.
 
 Schedule: none. Run only when the owner asks; board, sizes and budget come from them.
+
+Style rules from feedback: few, specific pieces from designer or true vintage labels; no mall or fast-fashion brands; tie each pick to a detail on the board. Listing photos are not visible, so say so.
