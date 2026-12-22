@@ -91,14 +91,13 @@ def key(url):
     u = urlparse(url)
     return (u.hostname or "").removeprefix("www.") + u.path.rstrip("/")
 
-def pick(candidates, profiles, seen):
-    limits = {p["name"]: p.get("max_price") for p in profiles}
+def pick(candidates, seen, max_price=None):
     out, taken = [], set(seen)
     for c in candidates:
-        k, price, cap = key(c["url"]), c.get("price"), limits.get(c.get("profile"))
+        k, price = key(c["url"]), c.get("price")
         if not shop_for(c["url"]) or c.get("sold") or k in taken:
             continue
-        if price is not None and cap is not None and price > cap:
+        if price is not None and max_price is not None and price > max_price:
             continue
         taken.add(k)
         out.append(c)
@@ -134,7 +133,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("pins"); a.add_argument("board"); a.add_argument("--file")
-    b = sub.add_parser("digest"); b.add_argument("candidates")
+    b = sub.add_parser("digest"); b.add_argument("candidates"); b.add_argument("--max-price", type=float)
     args = ap.parse_args()
     seen = load("seen.json", {"pins": [], "listings": []})
     if args.cmd == "pins":
@@ -152,7 +151,7 @@ def main():
         profiles = load("profiles.json", [])
         if not profiles:
             raise SystemExit("profiles.json is missing: build it from the boards first")
-        finds = pick(json.loads(Path(args.candidates).read_text()), profiles, seen["listings"])
+        finds = pick(json.loads(Path(args.candidates).read_text()), seen["listings"], args.max_price)
         (HERE / "digest.html").write_text(render(profiles, finds))
         seen["listings"] += [key(c["url"]) for c in finds]
         print(f"{len(finds)} new finds -> {HERE / 'digest.html'}")
